@@ -1,10 +1,11 @@
 export type Category =
   | "perfumes"
   | "bodysplash"
+  | "desodorantes"
   | "cremes"
-  | "eletronicos"
   | "kits"
-  | "colecoes"
+  | "celulares"
+  | "relogios"
   | "diversos";
 export type Gender = "masculino" | "feminino" | "unissex";
 export type Climate = "calor" | "frio" | "versatil";
