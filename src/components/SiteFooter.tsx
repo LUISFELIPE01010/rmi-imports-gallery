@@ -1,6 +1,6 @@
 import { INSTAGRAM_URL, WHATSAPP_NUMBER } from "@/data/products";
 import { Instagram, MessageCircle } from "lucide-react";
-import logoAsset from "@/assets/logo.png.asset.json";
+import logoRmi from "@/assets/logo-rmi.png";
 
 export function SiteFooter() {
   return (
@@ -8,7 +8,7 @@ export function SiteFooter() {
       <div className="mx-auto flex max-w-7xl flex-col gap-4 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-8">
         <div className="flex items-center">
           <img
-            src={logoAsset.url}
+            src={logoRmi}
             alt="RMI Imports"
             width={338}
             height={200}

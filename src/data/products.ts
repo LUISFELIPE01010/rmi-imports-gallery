@@ -1,10 +1,11 @@
 export type Category =
   | "perfumes"
   | "bodysplash"
+  | "desodorantes"
   | "cremes"
-  | "eletronicos"
   | "kits"
-  | "colecoes"
+  | "celulares"
+  | "relogios"
   | "diversos";
 export type Gender = "masculino" | "feminino" | "unissex";
 export type Climate = "calor" | "frio" | "versatil";
@@ -23,10 +24,16 @@ export type FilterId =
   | "bodysplash"
   | "bodysplash-masculino"
   | "bodysplash-feminino"
+  | "desodorantes"
+  | "desodorantes-masculino"
+  | "desodorantes-feminino"
   | "cremes"
-  | "eletronicos"
+  | "cremes-masculino"
+  | "cremes-feminino"
   | "kits"
-  | "colecoes"
+  | "kits-unissex"
+  | "celulares"
+  | "relogios"
   | "diversos";
 
 export interface FragranceNotes {
@@ -70,16 +77,35 @@ export const filterGroups: FilterGroup[] = [
   },
   {
     id: "bodysplash",
-    label: "Bodysplash",
+    label: "Body Splashes",
     children: [
       { id: "bodysplash-masculino", label: "Masculino" },
       { id: "bodysplash-feminino", label: "Feminino" },
     ],
   },
-  { id: "cremes", label: "Cremes" },
-  { id: "colecoes", label: "Coleções" },
-  { id: "kits", label: "Kits" },
-  { id: "eletronicos", label: "Eletrônicos" },
+  {
+    id: "desodorantes",
+    label: "Desodorantes",
+    children: [
+      { id: "desodorantes-masculino", label: "Masculino" },
+      { id: "desodorantes-feminino", label: "Feminino" },
+    ],
+  },
+  {
+    id: "cremes",
+    label: "Cremes",
+    children: [
+      { id: "cremes-masculino", label: "Masculino" },
+      { id: "cremes-feminino", label: "Feminino" },
+    ],
+  },
+  {
+    id: "kits",
+    label: "Kits",
+    children: [{ id: "kits-unissex", label: "Unissex" }],
+  },
+  { id: "celulares", label: "Celulares" },
+  { id: "relogios", label: "Relógios" },
   { id: "diversos", label: "Diversos" },
 ];
 
@@ -93,11 +119,12 @@ export const matchesFilter = (product: Product, filter: FilterId) => {
 
 export const categoryLabel: Record<Category, string> = {
   perfumes: "Perfume",
-  bodysplash: "Bodysplash",
+  bodysplash: "Body Splash",
+  desodorantes: "Desodorante",
   cremes: "Creme",
-  eletronicos: "Eletrônico",
   kits: "Kit",
-  colecoes: "Coleção",
+  celulares: "Celular",
+  relogios: "Relógio",
   diversos: "Diversos",
 };
 
