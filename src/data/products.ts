@@ -77,10 +77,29 @@ export const filterGroups: FilterGroup[] = [
       { id: "bodysplash-feminino", label: "Feminino" },
     ],
   },
-  { id: "cremes", label: "Cremes" },
-  { id: "colecoes", label: "Coleções" },
-  { id: "kits", label: "Kits" },
-  { id: "eletronicos", label: "Eletrônicos" },
+  {
+    id: "desodorantes",
+    label: "Desodorantes",
+    children: [
+      { id: "desodorantes-masculino", label: "Masculino" },
+      { id: "desodorantes-feminino", label: "Feminino" },
+    ],
+  },
+  {
+    id: "cremes",
+    label: "Cremes",
+    children: [
+      { id: "cremes-masculino", label: "Masculino" },
+      { id: "cremes-feminino", label: "Feminino" },
+    ],
+  },
+  {
+    id: "kits",
+    label: "Kits",
+    children: [{ id: "kits-unissex", label: "Unissex" }],
+  },
+  { id: "celulares", label: "Celulares" },
+  { id: "relogios", label: "Relógios" },
   { id: "diversos", label: "Diversos" },
 ];
 
