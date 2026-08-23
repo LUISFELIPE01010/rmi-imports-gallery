@@ -77,7 +77,7 @@ export const filterGroups: FilterGroup[] = [
   },
   {
     id: "bodysplash",
-    label: "Bodysplash",
+    label: "Body Splashes",
     children: [
       { id: "bodysplash-masculino", label: "Masculino" },
       { id: "bodysplash-feminino", label: "Feminino" },
