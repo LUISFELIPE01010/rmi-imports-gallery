@@ -49,10 +49,11 @@ export const Route = createFileRoute("/admin")({
 const categories: Category[] = [
   "perfumes",
   "bodysplash",
+  "desodorantes",
   "cremes",
-  "eletronicos",
   "kits",
-  "colecoes",
+  "celulares",
+  "relogios",
   "diversos",
 ];
 const genders = ["", "masculino", "feminino", "unissex"] as const;
