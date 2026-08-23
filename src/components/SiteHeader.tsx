@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { WHATSAPP_NUMBER } from "@/data/products";
-import logoAsset from "@/assets/logo.png.asset.json";
+import logoRmi from "@/assets/logo-rmi.png";
 
 const links = [
   { href: "#catalogo", label: "Catálogo" },
@@ -29,7 +29,7 @@ export function SiteHeader() {
       <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-5 sm:px-8">
         <a href="#top" className="group flex items-center">
           <img
-            src={logoAsset.url}
+            src={logoRmi}
             alt="RMI Imports"
             width={338}
             height={200}
