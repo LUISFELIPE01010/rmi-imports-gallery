@@ -94,11 +94,12 @@ export const matchesFilter = (product: Product, filter: FilterId) => {
 
 export const categoryLabel: Record<Category, string> = {
   perfumes: "Perfume",
-  bodysplash: "Bodysplash",
+  bodysplash: "Body Splash",
+  desodorantes: "Desodorante",
   cremes: "Creme",
-  eletronicos: "Eletrônico",
   kits: "Kit",
-  colecoes: "Coleção",
+  celulares: "Celular",
+  relogios: "Relógio",
   diversos: "Diversos",
 };
 
