@@ -24,10 +24,16 @@ export type FilterId =
   | "bodysplash"
   | "bodysplash-masculino"
   | "bodysplash-feminino"
+  | "desodorantes"
+  | "desodorantes-masculino"
+  | "desodorantes-feminino"
   | "cremes"
-  | "eletronicos"
+  | "cremes-masculino"
+  | "cremes-feminino"
   | "kits"
-  | "colecoes"
+  | "kits-unissex"
+  | "celulares"
+  | "relogios"
   | "diversos";
 
 export interface FragranceNotes {
