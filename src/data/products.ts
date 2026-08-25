@@ -3,11 +3,18 @@ export type Category =
   | "bodysplash"
   | "desodorantes"
   | "cremes"
+  | "cabelos"
+  | "cosmeticos"
   | "kits"
   | "celulares"
   | "relogios"
   | "diversos";
-export type Gender = "masculino" | "feminino" | "unissex";
+export type Gender =
+  | "masculino"
+  | "feminino"
+  | "unissex"
+  | "tradicionais"
+  | "smartwatches";
 export type Climate = "calor" | "frio" | "versatil";
 
 export const climateLabel: Record<Climate, string> = {
@@ -21,20 +28,30 @@ export type FilterId =
   | "perfumes"
   | "perfumes-masculino"
   | "perfumes-feminino"
+  | "perfumes-unissex"
   | "bodysplash"
   | "bodysplash-masculino"
   | "bodysplash-feminino"
+  | "bodysplash-unissex"
   | "desodorantes"
   | "desodorantes-masculino"
   | "desodorantes-feminino"
+  | "desodorantes-unissex"
   | "cremes"
   | "cremes-masculino"
   | "cremes-feminino"
+  | "cabelos"
+  | "cosmeticos"
   | "kits"
+  | "kits-masculino"
+  | "kits-feminino"
   | "kits-unissex"
   | "celulares"
   | "relogios"
+  | "relogios-tradicionais"
+  | "relogios-smartwatches"
   | "diversos";
+
 
 export interface FragranceNotes {
   top: string;
