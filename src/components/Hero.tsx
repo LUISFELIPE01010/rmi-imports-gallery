@@ -21,11 +21,11 @@ export function Hero() {
       </video>
 
       <div
-        className="absolute inset-0 bg-gradient-to-r from-ink via-ink/85 to-ink/10"
+        className="absolute inset-0 bg-gradient-to-r from-ink/80 via-ink/40 to-transparent"
         aria-hidden="true"
       />
       <div
-        className="absolute inset-0 bg-gradient-to-t from-ink via-transparent to-ink/70"
+        className="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-ink/30"
         aria-hidden="true"
       />
       <div className="gold-sheen pointer-events-none absolute inset-0" aria-hidden="true" />
