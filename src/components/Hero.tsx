@@ -6,7 +6,7 @@ const heroMp4 = "/media/hero-optimized.mp4";
 
 export function Hero() {
   return (
-    <section id="top" className="relative isolate min-h-[100dvh] overflow-hidden bg-ink md:min-h-0">
+    <section id="top" className="relative isolate overflow-hidden bg-ink">
       <video
         autoPlay
         loop
@@ -15,7 +15,7 @@ export function Hero() {
         preload="metadata"
         poster={heroPoster}
         aria-label="Produtos importados selecionados pela RMI Imports"
-        className="absolute inset-0 h-full w-full object-cover object-center opacity-90 md:object-[70%_center]"
+        className="absolute inset-0 h-full w-full object-cover object-[70%_center] opacity-90"
       >
         <source src={heroWebm} type="video/webm" />
         <source src={heroMp4} type="video/mp4" />
@@ -31,7 +31,7 @@ export function Hero() {
       />
       <div className="gold-sheen pointer-events-none absolute inset-0" aria-hidden="true" />
 
-      <div className="relative mx-auto flex min-h-[100dvh] max-w-7xl flex-col justify-end px-5 pb-12 pt-28 sm:px-8 sm:pb-16 sm:pt-32 md:min-h-[72vh] lg:min-h-[66vh]">
+      <div className="relative mx-auto flex min-h-[72vh] max-w-7xl flex-col justify-end px-5 pb-12 pt-28 sm:px-8 sm:pb-16 sm:pt-32 lg:min-h-[66vh]">
         <div className="max-w-2xl rise-in">
           <p className="eyebrow text-gold">RMI Imports</p>
 
