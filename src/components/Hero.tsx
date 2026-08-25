@@ -1,7 +1,8 @@
 import { WHATSAPP_NUMBER } from "@/data/products";
-import heroWebm from "@/assets/hero2.webm.asset.json";
-import heroMp4 from "@/assets/hero2.mp4.asset.json";
-import heroPoster from "@/assets/hero2-poster.jpg.asset.json";
+
+const heroPoster = "/media/hero-poster.jpg";
+const heroWebm = "/media/hero-optimized.webm";
+const heroMp4 = "/media/hero-optimized.mp4";
 
 export function Hero() {
   return (
@@ -12,12 +13,12 @@ export function Hero() {
         muted
         playsInline
         preload="metadata"
-        poster={heroPoster.url}
+        poster={heroPoster}
         aria-label="Produtos importados selecionados pela RMI Imports"
         className="absolute inset-0 h-full w-full object-cover object-[70%_center] opacity-90"
       >
-        <source src={heroWebm.url} type="video/webm" />
-        <source src={heroMp4.url} type="video/mp4" />
+        <source src={heroWebm} type="video/webm" />
+        <source src={heroMp4} type="video/mp4" />
       </video>
 
       <div
