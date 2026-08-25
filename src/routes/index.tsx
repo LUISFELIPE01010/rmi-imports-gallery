@@ -204,8 +204,9 @@ function Index() {
 
           {activeGroup?.children && (
             <div className="border-t border-border/70">
-              <div className="mx-auto max-w-7xl overflow-x-auto px-5 py-2.5 sm:px-8 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-                <div className="flex w-max items-center gap-2">
+              <div className="mx-auto max-w-7xl overflow-x-auto px-5 py-2.5 sm:px-8 lg:overflow-visible [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                <div className="flex w-max items-center gap-2 lg:w-full lg:flex-wrap lg:justify-center">
+
                   <button
                     type="button"
                     onClick={() => change(activeGroup.id)}
