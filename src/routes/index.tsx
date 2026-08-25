@@ -181,9 +181,10 @@ function Index() {
               )}
             </label>
           </div>
-          <div className="mx-auto max-w-7xl overflow-x-auto px-5 py-3.5 sm:px-8 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <div className="mx-auto max-w-7xl overflow-x-auto px-5 py-3.5 sm:px-8 lg:overflow-visible [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
 
-            <div className="flex w-max gap-2">
+            <div className="flex w-max gap-2 lg:w-full lg:flex-wrap lg:justify-center">
+
               {filterGroups.map((f) => (
                 <button
                   key={f.id}
