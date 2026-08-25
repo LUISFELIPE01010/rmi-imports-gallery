@@ -34,9 +34,10 @@ export function Hero() {
           </h1>
 
           <p className="mt-7 max-w-md text-sm leading-relaxed text-background/65 sm:text-base">
-            Perfumes, relógios, celulares e eletrônicos importados. Originais, lacrados e
-            entregues com discrição.
+            Perfumes, cosméticos, relógios, celulares e eletrônicos importados. Produtos
+            originais e lacrados, à pronta-entrega ou sob encomenda.
           </p>
+
 
           <div className="mt-9 flex flex-wrap items-center gap-4">
             <a

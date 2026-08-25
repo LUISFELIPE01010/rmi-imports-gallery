@@ -328,8 +328,9 @@ function Index() {
             <div>
               <p className="eyebrow text-gold">Fale com a gente</p>
               <h2 className="display-serif mt-4 text-[clamp(2rem,4.5vw,3.2rem)] text-background">
-              Procurando algo específico?
+              Trabalhamos também sob encomenda! Consulte pelo WhatsApp e faça seu pedido.
               </h2>
+
               <p className="mt-4 max-w-md text-sm leading-relaxed text-background/60">
                 Perfumes, bodysplash, cremes ou eletrônicos: consulte disponibilidade pelo WhatsApp.
               </p>

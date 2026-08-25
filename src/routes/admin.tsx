@@ -48,15 +48,25 @@ export const Route = createFileRoute("/admin")({
 
 const categories: Category[] = [
   "perfumes",
+  "kits",
   "bodysplash",
   "desodorantes",
   "cremes",
-  "kits",
+  "cabelos",
+  "cosmeticos",
   "celulares",
   "relogios",
   "diversos",
 ];
-const genders = ["", "masculino", "feminino", "unissex"] as const;
+const genders = [
+  "",
+  "masculino",
+  "feminino",
+  "unissex",
+  "tradicionais",
+  "smartwatches",
+] as const;
+
 const climates: Climate[] = ["calor", "frio", "versatil"];
 
 type Draft = {

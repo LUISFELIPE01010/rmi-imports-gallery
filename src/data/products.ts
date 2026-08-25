@@ -3,11 +3,18 @@ export type Category =
   | "bodysplash"
   | "desodorantes"
   | "cremes"
+  | "cabelos"
+  | "cosmeticos"
   | "kits"
   | "celulares"
   | "relogios"
   | "diversos";
-export type Gender = "masculino" | "feminino" | "unissex";
+export type Gender =
+  | "masculino"
+  | "feminino"
+  | "unissex"
+  | "tradicionais"
+  | "smartwatches";
 export type Climate = "calor" | "frio" | "versatil";
 
 export const climateLabel: Record<Climate, string> = {
@@ -21,20 +28,30 @@ export type FilterId =
   | "perfumes"
   | "perfumes-masculino"
   | "perfumes-feminino"
+  | "perfumes-unissex"
   | "bodysplash"
   | "bodysplash-masculino"
   | "bodysplash-feminino"
+  | "bodysplash-unissex"
   | "desodorantes"
   | "desodorantes-masculino"
   | "desodorantes-feminino"
+  | "desodorantes-unissex"
   | "cremes"
   | "cremes-masculino"
   | "cremes-feminino"
+  | "cabelos"
+  | "cosmeticos"
   | "kits"
+  | "kits-masculino"
+  | "kits-feminino"
   | "kits-unissex"
   | "celulares"
   | "relogios"
+  | "relogios-tradicionais"
+  | "relogios-smartwatches"
   | "diversos";
+
 
 export interface FragranceNotes {
   top: string;
@@ -73,6 +90,16 @@ export const filterGroups: FilterGroup[] = [
     children: [
       { id: "perfumes-masculino", label: "Masculino" },
       { id: "perfumes-feminino", label: "Feminino" },
+      { id: "perfumes-unissex", label: "Unissex" },
+    ],
+  },
+  {
+    id: "kits",
+    label: "Kits",
+    children: [
+      { id: "kits-masculino", label: "Masculino" },
+      { id: "kits-feminino", label: "Feminino" },
+      { id: "kits-unissex", label: "Unissex" },
     ],
   },
   {
@@ -81,6 +108,7 @@ export const filterGroups: FilterGroup[] = [
     children: [
       { id: "bodysplash-masculino", label: "Masculino" },
       { id: "bodysplash-feminino", label: "Feminino" },
+      { id: "bodysplash-unissex", label: "Unissex" },
     ],
   },
   {
@@ -89,6 +117,7 @@ export const filterGroups: FilterGroup[] = [
     children: [
       { id: "desodorantes-masculino", label: "Masculino" },
       { id: "desodorantes-feminino", label: "Feminino" },
+      { id: "desodorantes-unissex", label: "Unissex" },
     ],
   },
   {
@@ -99,14 +128,18 @@ export const filterGroups: FilterGroup[] = [
       { id: "cremes-feminino", label: "Feminino" },
     ],
   },
-  {
-    id: "kits",
-    label: "Kits",
-    children: [{ id: "kits-unissex", label: "Unissex" }],
-  },
+  { id: "cabelos", label: "Cabelos" },
+  { id: "cosmeticos", label: "Demais cosméticos" },
   { id: "celulares", label: "Celulares" },
-  { id: "relogios", label: "Relógios" },
-  { id: "diversos", label: "Diversos" },
+  {
+    id: "relogios",
+    label: "Relógios",
+    children: [
+      { id: "relogios-tradicionais", label: "Tradicionais" },
+      { id: "relogios-smartwatches", label: "Smartwatches" },
+    ],
+  },
+  { id: "diversos", label: "Itens diversos" },
 ];
 
 export const matchesFilter = (product: Product, filter: FilterId) => {
@@ -122,10 +155,13 @@ export const categoryLabel: Record<Category, string> = {
   bodysplash: "Body Splash",
   desodorantes: "Desodorante",
   cremes: "Creme",
+  cabelos: "Cabelos",
+  cosmeticos: "Cosmético",
   kits: "Kit",
   celulares: "Celular",
   relogios: "Relógio",
   diversos: "Diversos",
+
 };
 
 export const WHATSAPP_NUMBER = "5513996018936";
