@@ -1,18 +1,25 @@
-import heroModel from "@/assets/hero-model.jpg";
 import { WHATSAPP_NUMBER } from "@/data/products";
+import heroWebm from "@/assets/hero2.webm.asset.json";
+import heroMp4 from "@/assets/hero2.mp4.asset.json";
+import heroPoster from "@/assets/hero2-poster.jpg.asset.json";
 
 export function Hero() {
   return (
     <section id="top" className="relative isolate overflow-hidden bg-ink">
-      <img
-        src={heroModel}
-        alt="Produtos importados selecionados pela RMI Imports"
-        width={1280}
-        height={1280}
-        fetchPriority="high"
-        decoding="async"
+      <video
+        autoPlay
+        loop
+        muted
+        playsInline
+        preload="metadata"
+        poster={heroPoster.url}
+        aria-label="Produtos importados selecionados pela RMI Imports"
         className="absolute inset-0 h-full w-full object-cover object-[70%_center] opacity-90"
-      />
+      >
+        <source src={heroWebm.url} type="video/webm" />
+        <source src={heroMp4.url} type="video/mp4" />
+      </video>
+
       <div
         className="absolute inset-0 bg-gradient-to-r from-ink via-ink/85 to-ink/10"
         aria-hidden="true"
