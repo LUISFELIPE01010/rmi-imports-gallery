@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
-import { Search, Truck, X } from "lucide-react";
+import { CreditCard, Search, Truck, X } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Hero } from "@/components/Hero";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -339,6 +339,10 @@ function Index() {
               <p className="mt-3 flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.12em] text-gold">
                 <Truck className="h-3.5 w-3.5" strokeWidth={1.8} />
                 Entregamos para todo o Brasil
+              </p>
+              <p className="mt-2 flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.12em] text-gold">
+                <CreditCard className="h-3.5 w-3.5" strokeWidth={1.8} />
+                Perfumes e cosméticos parcelamos em até 3x sem juros
               </p>
             </div>
             <a
