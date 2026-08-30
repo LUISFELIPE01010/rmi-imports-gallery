@@ -9,6 +9,7 @@ import { ProductCard } from "@/components/ProductCard";
 import {
   filterGroups,
   matchesFilter,
+  productCategories,
   products,
   WHATSAPP_NUMBER,
   type FilterId,
@@ -115,7 +116,9 @@ function Index() {
     let alive = true;
     fetchPublishedProducts()
       .then((list) => {
-        if (alive) setRemote(list);
+        if (!alive) return;
+        setRemote(list);
+        if (list.some((p) => productCategories(p).includes("promocoes"))) setActive("promocoes");
       })
       .catch(() => undefined)
       .finally(() => {

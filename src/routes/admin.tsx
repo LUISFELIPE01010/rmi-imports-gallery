@@ -47,6 +47,7 @@ export const Route = createFileRoute("/admin")({
 });
 
 const categories: Category[] = [
+  "promocoes",
   "perfumes",
   "kits",
   "bodysplash",
@@ -84,6 +85,8 @@ type Draft = {
   published: boolean;
   sold_out: boolean;
   price: string;
+  compare_at_price: string;
+  extra_categories: Category[];
   image_path: string | null;
 };
 
@@ -101,6 +104,8 @@ const emptyDraft: Draft = {
   published: true,
   sold_out: false,
   price: "0",
+  compare_at_price: "",
+  extra_categories: [],
   image_path: null,
 };
 
@@ -110,7 +115,8 @@ const field =
 const rowMatchesFilter = (row: ProductRow, filter: FilterId) => {
   if (filter === "all") return true;
   const [category, gender] = filter.split("-");
-  if (row.category !== category) return false;
+  const cats = [row.category, ...(row.extra_categories ?? [])];
+  if (!cats.includes(category as string)) return false;
   if (gender) return row.gender === gender || row.gender === "unissex";
   return true;
 };
@@ -193,6 +199,10 @@ function AdminPage() {
         published: draft.published,
         sold_out: draft.sold_out,
         price: Number(String(draft.price).replace(",", ".")) || 0,
+        compare_at_price: draft.compare_at_price.trim()
+          ? Number(draft.compare_at_price.replace(",", ".")) || null
+          : null,
+        extra_categories: draft.extra_categories.filter((c) => c !== draft.category),
         image_path: imagePath,
       };
 
@@ -232,6 +242,8 @@ function AdminPage() {
       published: row.published,
       sold_out: row.sold_out ?? false,
       price: String(row.price ?? 0),
+      compare_at_price: row.compare_at_price != null ? String(row.compare_at_price) : "",
+      extra_categories: (row.extra_categories ?? []) as Category[],
       image_path: row.image_path,
     });
     setFile(null);
@@ -369,12 +381,43 @@ function AdminPage() {
                 ))}
               </select>
               <input className={field} type="number" step="0.01" min="0" placeholder="Preço (R$)" value={draft.price} onChange={(e) => setDraft({ ...draft, price: e.target.value })} />
+              <input className={field} type="number" step="0.01" min="0" placeholder="Preço antigo (De R$ — opcional)" value={draft.compare_at_price} onChange={(e) => setDraft({ ...draft, compare_at_price: e.target.value })} />
               <input className={field} type="number" placeholder="Ordem" value={draft.sort_order} onChange={(e) => setDraft({ ...draft, sort_order: Number(e.target.value) })} />
               <textarea className={`${field} sm:col-span-2`} rows={2} placeholder="Descrição curta" value={draft.description} onChange={(e) => setDraft({ ...draft, description: e.target.value })} />
               <input className={field} placeholder="Notas de topo" value={draft.note_top} onChange={(e) => setDraft({ ...draft, note_top: e.target.value })} />
               <input className={field} placeholder="Notas de coração" value={draft.note_heart} onChange={(e) => setDraft({ ...draft, note_heart: e.target.value })} />
               <input className={`${field} sm:col-span-2`} placeholder="Notas de fundo" value={draft.note_base} onChange={(e) => setDraft({ ...draft, note_base: e.target.value })} />
               <input className={`${field} sm:col-span-2`} type="file" accept="image/*" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
+
+              <div className="rounded-xl border border-border px-4 py-3 sm:col-span-2">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+                  Categorias extras (aparece em mais de um menu)
+                </p>
+                <div className="mt-2 flex flex-wrap gap-2">
+                  {categories.filter((c) => c !== draft.category).map((c) => {
+                    const checked = draft.extra_categories.includes(c);
+                    return (
+                      <button
+                        key={c}
+                        type="button"
+                        onClick={() =>
+                          setDraft({
+                            ...draft,
+                            extra_categories: checked
+                              ? draft.extra_categories.filter((x) => x !== c)
+                              : [...draft.extra_categories, c],
+                          })
+                        }
+                        className={`rounded-full border px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.1em] ${
+                          checked ? "border-ink bg-ink text-background" : "border-border text-muted-foreground"
+                        }`}
+                      >
+                        {categoryLabel[c]}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
 
               <label className="flex items-center justify-between gap-3 rounded-xl border border-border px-4 py-3 text-sm text-foreground">
                 Publicado no site
