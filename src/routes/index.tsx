@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { CreditCard, Search, Truck, X } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Hero } from "@/components/Hero";
@@ -144,7 +144,7 @@ function Index() {
   const activeGroup = filterGroups.find((g) => g.id === parent);
   const catalog = remote ?? products;
 
-  const visible = useMemo(() => {
+  const visible = (() => {
     const term = query.trim().toLowerCase();
     const list = catalog.filter((p) => {
       if (!matchesFilter(p, active)) return false;
@@ -166,7 +166,7 @@ function Index() {
           return byName(a, b);
       }
     });
-  }, [catalog, active, query, sort]);
+  })();
 
   return (
     <div className="min-h-screen bg-background">
