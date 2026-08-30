@@ -80,7 +80,7 @@ export async function fetchPublishedProducts(): Promise<Product[]> {
     .order("name", { ascending: true });
 
   if (error || !data) return [];
-  const rows = data as unknown as ProductRow[];
+  const rows = sortRowsByName(data as unknown as ProductRow[]);
   const urls = await signImages(rows.map((r) => r.image_path ?? ""));
   return rows.map((r) => rowToProduct(r, r.image_path ? (urls[r.image_path] ?? "") : ""));
 }
@@ -92,7 +92,7 @@ export async function fetchAllProducts(): Promise<{ rows: ProductRow[]; urls: Re
     .order("name", { ascending: true });
 
   if (error) throw error;
-  const rows = (data ?? []) as unknown as ProductRow[];
+  const rows = sortRowsByName((data ?? []) as unknown as ProductRow[]);
   const urls = await signImages(rows.map((r) => r.image_path ?? ""));
   return { rows, urls };
 }
