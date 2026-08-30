@@ -476,10 +476,9 @@ function AdminPage() {
           </p>
 
           <div className="mt-2.5 grid gap-2.5 sm:mt-3 sm:gap-3 lg:grid-cols-2">
-
             {visibleRows.map((row) => (
-              <article key={row.id} className="rounded-2xl border border-border bg-card p-3 sm:p-4">
-                <div className="flex gap-3">
+              <article key={row.id} className="rounded-2xl border border-border bg-card p-2.5 sm:p-4">
+                <div className="flex gap-2.5 sm:gap-3">
                   <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-sand sm:h-20 sm:w-20">
                     {row.image_path && urls[row.image_path] ? (
                       <img
