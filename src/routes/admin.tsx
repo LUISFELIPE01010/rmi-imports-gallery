@@ -311,10 +311,10 @@ function AdminPage() {
     }`;
 
   return (
-    <div className="min-h-screen bg-background pb-28 sm:pb-12">
+    <div className="min-h-screen w-full max-w-full overflow-x-hidden bg-background pb-28 sm:pb-12">
       <header className="sticky top-0 z-30 border-b border-border bg-background/95 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-3 py-2.5 sm:px-8 sm:py-4">
-          <div className="min-w-0">
+        <div className="mx-auto grid w-full max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-3 py-2.5 sm:px-8 sm:py-4">
+          <div className="min-w-0 overflow-hidden">
             <p className="eyebrow text-gold">Painel</p>
             <h1 className="truncate text-lg font-bold tracking-tight text-foreground sm:text-2xl">RMI Imports</h1>
           </div>
@@ -339,7 +339,7 @@ function AdminPage() {
         </div>
       </header>
 
-      <div className="mx-auto max-w-6xl px-3 sm:px-8">
+      <div className="mx-auto w-full max-w-6xl overflow-hidden px-3 sm:px-8">
         <div className="mt-4 flex items-center justify-between gap-3 sm:mt-5">
           <h2 className="text-sm font-semibold text-foreground">
             {draft.id ? "Editando produto" : "Novo produto"}
@@ -360,8 +360,8 @@ function AdminPage() {
         </div>
 
         {formOpen && (
-          <form onSubmit={save} className="mt-3 rounded-2xl border border-border bg-card p-3 shadow-soft sm:rounded-3xl sm:p-6">
-            <div className="grid gap-2.5 sm:grid-cols-2 sm:gap-3">
+          <form onSubmit={save} className="mt-3 w-full min-w-0 overflow-hidden rounded-2xl border border-border bg-card p-3 shadow-soft sm:rounded-3xl sm:p-6">
+            <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-2.5 sm:grid-cols-2 sm:gap-3">
               <input className={field} placeholder="Marca" value={draft.brand} onChange={(e) => setDraft({ ...draft, brand: e.target.value })} />
               <input className={field} required placeholder="Nome do produto" value={draft.name} onChange={(e) => setDraft({ ...draft, name: e.target.value })} />
               <select className={field} value={draft.category} onChange={(e) => setDraft({ ...draft, category: e.target.value as Category })}>
@@ -393,7 +393,7 @@ function AdminPage() {
                 <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
                   Categorias extras (aparece em mais de um menu)
                 </p>
-                <div className="mt-2 flex flex-wrap gap-2">
+                <div className="mt-2 grid grid-cols-2 gap-1.5 sm:flex sm:flex-wrap sm:gap-2">
                   {categories.filter((c) => c !== draft.category).map((c) => {
                     const checked = draft.extra_categories.includes(c);
                     return (
@@ -408,7 +408,7 @@ function AdminPage() {
                               : [...draft.extra_categories, c],
                           })
                         }
-                        className={`rounded-full border px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.1em] ${
+                        className={`min-w-0 rounded-full border px-2 py-2 text-[9px] font-semibold uppercase tracking-[0.06em] sm:px-3 sm:text-[11px] sm:tracking-[0.1em] ${
                           checked ? "border-ink bg-ink text-background" : "border-border text-muted-foreground"
                         }`}
                       >
@@ -444,7 +444,7 @@ function AdminPage() {
         )}
 
         <section className="mt-6 sm:mt-8">
-          <div className="sticky top-[52px] z-20 -mx-3 bg-background/95 px-3 pb-2 pt-2 backdrop-blur sm:static sm:mx-0 sm:bg-transparent sm:px-0 sm:pt-0 sm:backdrop-blur-none">
+          <div className="sticky top-[52px] z-20 bg-background/95 pb-2 pt-2 backdrop-blur sm:static sm:bg-transparent sm:pt-0 sm:backdrop-blur-none">
             <input
               className={field}
               placeholder="Buscar por nome ou marca"
@@ -452,7 +452,7 @@ function AdminPage() {
               onChange={(e) => setSearch(e.target.value)}
             />
 
-            <div className="-mx-3 mt-2 flex gap-1.5 overflow-x-auto px-3 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:gap-2 sm:overflow-visible sm:px-0">
+            <div className="mt-2 flex min-w-0 flex-wrap gap-1.5 sm:gap-2">
               {filterGroups.map((group) => (
                 <button key={group.id} type="button" onClick={() => setFilter(group.id)} className={pill(filter === group.id)}>
                   {group.label}
@@ -461,7 +461,7 @@ function AdminPage() {
             </div>
 
             {activeGroup?.children && (
-              <div className="-mx-3 mt-1.5 flex gap-1.5 overflow-x-auto px-3 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:gap-2 sm:overflow-visible sm:px-0">
+              <div className="mt-1.5 flex min-w-0 flex-wrap gap-1.5 sm:gap-2">
                 {activeGroup.children.map((child) => (
                   <button key={child.id} type="button" onClick={() => setFilter(child.id)} className={pill(filter === child.id)}>
                     {child.label}
@@ -475,10 +475,10 @@ function AdminPage() {
             {visibleRows.length} de {rows.length} produtos
           </p>
 
-          <div className="mt-2.5 grid gap-2.5 sm:mt-3 sm:gap-3 lg:grid-cols-2">
+          <div className="mt-2.5 grid min-w-0 grid-cols-[minmax(0,1fr)] gap-2.5 sm:mt-3 sm:gap-3 lg:grid-cols-2">
             {visibleRows.map((row) => (
-              <article key={row.id} className="rounded-2xl border border-border bg-card p-2.5 sm:p-4">
-                <div className="flex gap-2.5 sm:gap-3">
+              <article key={row.id} className="w-full min-w-0 overflow-hidden rounded-2xl border border-border bg-card p-2.5 sm:p-4">
+                <div className="grid min-w-0 grid-cols-[4rem_minmax(0,1fr)] gap-2.5 sm:grid-cols-[5rem_minmax(0,1fr)] sm:gap-3">
                   <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-sand sm:h-20 sm:w-20">
                     {row.image_path && urls[row.image_path] ? (
                       <img
@@ -534,17 +534,17 @@ function AdminPage() {
                   </div>
                 </div>
 
-                <div className="mt-2.5 grid grid-cols-2 gap-1.5 sm:mt-3 sm:flex sm:flex-wrap sm:gap-2">
-                  <button type="button" onClick={() => edit(row)} className="rounded-full border border-border px-2 py-2 text-[10px] font-semibold uppercase tracking-[0.1em] text-foreground sm:px-3 sm:py-2.5 sm:tracking-[0.12em]">
+                <div className="mt-2.5 grid min-w-0 grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-1.5 sm:mt-3 sm:flex sm:flex-wrap sm:gap-2">
+                  <button type="button" onClick={() => edit(row)} className="w-full min-w-0 rounded-full border border-border px-1 py-2 text-[9px] font-semibold uppercase tracking-[0.06em] text-foreground sm:w-auto sm:px-3 sm:py-2.5 sm:text-[10px] sm:tracking-[0.12em]">
                     Editar
                   </button>
-                  <button type="button" onClick={() => toggleSoldOut(row)} className={`rounded-full border px-2 py-2 text-[10px] font-semibold uppercase tracking-[0.1em] sm:px-3 sm:py-2.5 sm:tracking-[0.12em] ${row.sold_out ? "border-ink bg-ink text-background" : "border-border text-foreground"}`}>
+                  <button type="button" onClick={() => toggleSoldOut(row)} className={`w-full min-w-0 rounded-full border px-1 py-2 text-[9px] font-semibold uppercase tracking-[0.06em] sm:w-auto sm:px-3 sm:py-2.5 sm:text-[10px] sm:tracking-[0.12em] ${row.sold_out ? "border-ink bg-ink text-background" : "border-border text-foreground"}`}>
                     {row.sold_out ? "Repor" : "Esgotado"}
                   </button>
-                  <button type="button" onClick={() => togglePublished(row)} className={`rounded-full border px-2 py-2 text-[10px] font-semibold uppercase tracking-[0.1em] sm:px-3 sm:py-2.5 sm:tracking-[0.12em] ${row.published ? "border-gold text-foreground" : "border-border text-muted-foreground"}`}>
+                  <button type="button" onClick={() => togglePublished(row)} className={`w-full min-w-0 rounded-full border px-1 py-2 text-[9px] font-semibold uppercase tracking-[0.06em] sm:w-auto sm:px-3 sm:py-2.5 sm:text-[10px] sm:tracking-[0.12em] ${row.published ? "border-gold text-foreground" : "border-border text-muted-foreground"}`}>
                     {row.published ? "Arquivar" : "Publicar"}
                   </button>
-                  <button type="button" onClick={() => remove(row)} className="rounded-full border border-border px-2 py-2 text-[10px] font-semibold uppercase tracking-[0.1em] text-muted-foreground sm:px-3 sm:py-2.5 sm:tracking-[0.12em]">
+                  <button type="button" onClick={() => remove(row)} className="w-full min-w-0 rounded-full border border-border px-1 py-2 text-[9px] font-semibold uppercase tracking-[0.06em] text-muted-foreground sm:w-auto sm:px-3 sm:py-2.5 sm:text-[10px] sm:tracking-[0.12em]">
                     Excluir
                   </button>
                 </div>
