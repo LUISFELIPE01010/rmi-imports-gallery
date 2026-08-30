@@ -339,8 +339,8 @@ function AdminPage() {
         </div>
       </header>
 
-      <div className="mx-auto max-w-6xl px-4 sm:px-8">
-        <div className="mt-5 flex items-center justify-between gap-3">
+      <div className="mx-auto max-w-6xl px-3 sm:px-8">
+        <div className="mt-4 flex items-center justify-between gap-3 sm:mt-5">
           <h2 className="text-sm font-semibold text-foreground">
             {draft.id ? "Editando produto" : "Novo produto"}
           </h2>
@@ -360,8 +360,8 @@ function AdminPage() {
         </div>
 
         {formOpen && (
-          <form onSubmit={save} className="mt-3 rounded-3xl border border-border bg-card p-4 shadow-soft sm:p-6">
-            <div className="grid gap-3 sm:grid-cols-2">
+          <form onSubmit={save} className="mt-3 rounded-2xl border border-border bg-card p-3 shadow-soft sm:rounded-3xl sm:p-6">
+            <div className="grid gap-2.5 sm:grid-cols-2 sm:gap-3">
               <input className={field} placeholder="Marca" value={draft.brand} onChange={(e) => setDraft({ ...draft, brand: e.target.value })} />
               <input className={field} required placeholder="Nome do produto" value={draft.name} onChange={(e) => setDraft({ ...draft, name: e.target.value })} />
               <select className={field} value={draft.category} onChange={(e) => setDraft({ ...draft, category: e.target.value as Category })}>
