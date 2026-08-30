@@ -119,11 +119,17 @@ export function ProductCard({ product, index }: { product: Product; index: numbe
         <span className="absolute left-3 top-3 z-10 rounded-full bg-ink/85 px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.14em] text-gold sm:left-4 sm:top-4 sm:px-3 sm:py-1 sm:text-[10px] sm:tracking-[0.16em]">
           {categoryLabel[product.category]}
         </span>
+        {productCategories(product).includes("promocoes") && product.category !== "promocoes" && (
+          <span className="absolute left-3 top-10 z-10 rounded-full bg-gold px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.14em] text-ink sm:left-4 sm:top-12 sm:px-3 sm:text-[10px]">
+            Promoção
+          </span>
+        )}
         {product.soldOut && (
           <span className="absolute right-3 top-3 z-10 rounded-full bg-background/95 px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.14em] text-foreground shadow-soft sm:right-4 sm:top-4 sm:px-3 sm:py-1 sm:text-[10px]">
             Esgotado
           </span>
         )}
+
         {product.image ? (
           <img
             src={product.image}
