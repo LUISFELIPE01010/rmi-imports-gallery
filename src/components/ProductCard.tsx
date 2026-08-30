@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown, Snowflake, Sun, SunSnow } from "lucide-react";
-import { categoryLabel, climateLabel, formatPrice, type Climate, type Product, whatsappLink } from "@/data/products";
+import { categoryLabel, climateLabel, formatPrice, productCategories, type Climate, type Product, whatsappLink } from "@/data/products";
 
 const climateIcon: Record<Climate, typeof Sun> = {
   calor: Sun,
@@ -155,9 +155,18 @@ export function ProductCard({ product, index }: { product: Product; index: numbe
           {product.name}
         </h3>
         {typeof product.price === "number" && (
-          <p className="font-display text-lg font-bold tracking-tight text-foreground sm:text-xl">
-            {formatPrice(product.price)}
-          </p>
+          <div className="flex flex-wrap items-baseline gap-2">
+            {typeof product.compareAtPrice === "number" && product.compareAtPrice > product.price && (
+              <span className="text-[12px] font-medium text-muted-foreground line-through">
+                De {formatPrice(product.compareAtPrice)}
+              </span>
+            )}
+            <p className="font-display text-lg font-bold tracking-tight text-foreground sm:text-xl">
+              {typeof product.compareAtPrice === "number" && product.compareAtPrice > product.price
+                ? `por ${formatPrice(product.price)}`
+                : formatPrice(product.price)}
+            </p>
+          </div>
         )}
 
         {product.climate && (
