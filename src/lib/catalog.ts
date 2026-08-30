@@ -25,6 +25,13 @@ export interface ProductRow {
 
 const SIGNED_TTL = 60 * 60 * 24 * 7; // 7 dias
 
+// Ordenação alfabética consistente com pt-BR (ignora maiúsculas/acentos),
+// independente da collation do banco.
+const nameCollator = new Intl.Collator("pt-BR", { sensitivity: "base" });
+export function sortRowsByName<T extends { name: string }>(rows: T[]): T[] {
+  return [...rows].sort((a, b) => nameCollator.compare(a.name, b.name));
+}
+
 export async function signImages(paths: string[]): Promise<Record<string, string>> {
   const unique = Array.from(new Set(paths.filter(Boolean)));
   if (unique.length === 0) return {};
