@@ -110,7 +110,7 @@ const emptyDraft: Draft = {
 };
 
 const field =
-  "w-full rounded-xl border border-border bg-background px-4 py-3 text-base text-foreground outline-none focus:border-gold sm:py-2.5 sm:text-sm";
+  "w-full min-w-0 rounded-xl border border-border bg-background px-3 py-2.5 text-[16px] text-foreground outline-none focus:border-gold sm:px-4 sm:py-2.5 sm:text-sm";
 
 const rowMatchesFilter = (row: ProductRow, filter: FilterId) => {
   if (filter === "all") return true;
@@ -306,14 +306,14 @@ function AdminPage() {
   }
 
   const pill = (active: boolean) =>
-    `shrink-0 rounded-full border px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors ${
+    `shrink-0 rounded-full border px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.1em] transition-colors sm:px-4 sm:py-2 sm:text-[11px] ${
       active ? "border-ink bg-ink text-background" : "border-border bg-card text-muted-foreground"
     }`;
 
   return (
-    <div className="min-h-screen bg-background pb-24 sm:pb-12">
+    <div className="min-h-screen bg-background pb-28 sm:pb-12">
       <header className="sticky top-0 z-30 border-b border-border bg-background/95 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-8 sm:py-4">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-3 py-2.5 sm:px-8 sm:py-4">
           <div className="min-w-0">
             <p className="eyebrow text-gold">Painel</p>
             <h1 className="truncate text-lg font-bold tracking-tight text-foreground sm:text-2xl">RMI Imports</h1>
