@@ -72,6 +72,9 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   );
 }
 
+const OG_IMAGE =
+  "https://rmi-imports-gallery.lovable.app/__l5e/assets-v1/c5aa3858-c2d6-4293-930b-5c6d0177ec04/rmi-og-image.png";
+
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
     meta: [
@@ -81,7 +84,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "description", content: "Loja de importados: perfumes, relógios, celulares e mais." },
       { name: "author", content: "RMI Imports" },
       { property: "og:type", content: "website" },
+      { property: "og:site_name", content: "RMI Imports" },
+      { property: "og:image", content: OG_IMAGE },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:type", content: "image/png" },
+      { property: "og:image:alt", content: "RMI Imports - Perfumes, Relógios e Celulares" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: OG_IMAGE },
+      { name: "twitter:image:alt", content: "RMI Imports - Perfumes, Relógios e Celulares" },
     ],
     links: [
       {
