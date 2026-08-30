@@ -534,17 +534,17 @@ function AdminPage() {
                   </div>
                 </div>
 
-                <div className="mt-3 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
-                  <button type="button" onClick={() => edit(row)} className="rounded-full border border-border px-3 py-2.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-foreground">
+                <div className="mt-2.5 grid grid-cols-2 gap-1.5 sm:mt-3 sm:flex sm:flex-wrap sm:gap-2">
+                  <button type="button" onClick={() => edit(row)} className="rounded-full border border-border px-2 py-2 text-[10px] font-semibold uppercase tracking-[0.1em] text-foreground sm:px-3 sm:py-2.5 sm:tracking-[0.12em]">
                     Editar
                   </button>
-                  <button type="button" onClick={() => toggleSoldOut(row)} className={`rounded-full border px-3 py-2.5 text-[10px] font-semibold uppercase tracking-[0.12em] ${row.sold_out ? "border-ink bg-ink text-background" : "border-border text-foreground"}`}>
-                    {row.sold_out ? "Repor estoque" : "Esgotado"}
+                  <button type="button" onClick={() => toggleSoldOut(row)} className={`rounded-full border px-2 py-2 text-[10px] font-semibold uppercase tracking-[0.1em] sm:px-3 sm:py-2.5 sm:tracking-[0.12em] ${row.sold_out ? "border-ink bg-ink text-background" : "border-border text-foreground"}`}>
+                    {row.sold_out ? "Repor" : "Esgotado"}
                   </button>
-                  <button type="button" onClick={() => togglePublished(row)} className={`rounded-full border px-3 py-2.5 text-[10px] font-semibold uppercase tracking-[0.12em] ${row.published ? "border-gold text-foreground" : "border-border text-muted-foreground"}`}>
+                  <button type="button" onClick={() => togglePublished(row)} className={`rounded-full border px-2 py-2 text-[10px] font-semibold uppercase tracking-[0.1em] sm:px-3 sm:py-2.5 sm:tracking-[0.12em] ${row.published ? "border-gold text-foreground" : "border-border text-muted-foreground"}`}>
                     {row.published ? "Arquivar" : "Publicar"}
                   </button>
-                  <button type="button" onClick={() => remove(row)} className="rounded-full border border-border px-3 py-2.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+                  <button type="button" onClick={() => remove(row)} className="rounded-full border border-border px-2 py-2 text-[10px] font-semibold uppercase tracking-[0.1em] text-muted-foreground sm:px-3 sm:py-2.5 sm:tracking-[0.12em]">
                     Excluir
                   </button>
                 </div>
