@@ -15,7 +15,7 @@ import {
   type FilterId,
   type Product,
 } from "@/data/products";
-import { fetchPublishedProducts } from "@/lib/catalog";
+import { compareProductNames, fetchPublishedProducts } from "@/lib/catalog";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -151,7 +151,7 @@ function Index() {
       if (!term) return true;
       return `${p.brand} ${p.name} ${p.description}`.toLowerCase().includes(term);
     });
-    const byName = (a: Product, b: Product) => collator.compare(a.name, b.name);
+    const byName = (a: Product, b: Product) => compareProductNames(a.name, b.name);
     return [...list].sort((a, b) => {
       switch (sort) {
         case "alpha-desc":
