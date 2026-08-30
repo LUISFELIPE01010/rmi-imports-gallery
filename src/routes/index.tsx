@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { CreditCard, Search, Truck, X } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Hero } from "@/components/Hero";
@@ -15,7 +15,7 @@ import {
   type FilterId,
   type Product,
 } from "@/data/products";
-import { fetchPublishedProducts } from "@/lib/catalog";
+import { compareProductNames, fetchPublishedProducts } from "@/lib/catalog";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -144,14 +144,14 @@ function Index() {
   const activeGroup = filterGroups.find((g) => g.id === parent);
   const catalog = remote ?? products;
 
-  const visible = useMemo(() => {
+  const visible = (() => {
     const term = query.trim().toLowerCase();
     const list = catalog.filter((p) => {
       if (!matchesFilter(p, active)) return false;
       if (!term) return true;
       return `${p.brand} ${p.name} ${p.description}`.toLowerCase().includes(term);
     });
-    const byName = (a: Product, b: Product) => collator.compare(a.name, b.name);
+    const byName = (a: Product, b: Product) => compareProductNames(a.name, b.name);
     return [...list].sort((a, b) => {
       switch (sort) {
         case "alpha-desc":
@@ -166,7 +166,7 @@ function Index() {
           return byName(a, b);
       }
     });
-  }, [catalog, active, query, sort]);
+  })();
 
   return (
     <div className="min-h-screen bg-background">
