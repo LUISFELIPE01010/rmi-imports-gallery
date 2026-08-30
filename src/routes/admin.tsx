@@ -443,37 +443,40 @@ function AdminPage() {
           </form>
         )}
 
-        <section className="mt-8">
-          <input
-            className={field}
-            placeholder="Buscar por nome ou marca"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-          />
+        <section className="mt-6 sm:mt-8">
+          <div className="sticky top-[52px] z-20 -mx-3 bg-background/95 px-3 pb-2 pt-2 backdrop-blur sm:static sm:mx-0 sm:bg-transparent sm:px-0 sm:pt-0 sm:backdrop-blur-none">
+            <input
+              className={field}
+              placeholder="Buscar por nome ou marca"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+            />
 
-          <div className="-mx-4 mt-3 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:px-0">
-            {filterGroups.map((group) => (
-              <button key={group.id} type="button" onClick={() => setFilter(group.id)} className={pill(filter === group.id)}>
-                {group.label}
-              </button>
-            ))}
-          </div>
-
-          {activeGroup?.children && (
-            <div className="-mx-4 mt-2 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:px-0">
-              {activeGroup.children.map((child) => (
-                <button key={child.id} type="button" onClick={() => setFilter(child.id)} className={pill(filter === child.id)}>
-                  {child.label}
+            <div className="-mx-3 mt-2 flex gap-1.5 overflow-x-auto px-3 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:gap-2 sm:overflow-visible sm:px-0">
+              {filterGroups.map((group) => (
+                <button key={group.id} type="button" onClick={() => setFilter(group.id)} className={pill(filter === group.id)}>
+                  {group.label}
                 </button>
               ))}
             </div>
-          )}
 
-          <p className="mt-4 text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
+            {activeGroup?.children && (
+              <div className="-mx-3 mt-1.5 flex gap-1.5 overflow-x-auto px-3 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:gap-2 sm:overflow-visible sm:px-0">
+                {activeGroup.children.map((child) => (
+                  <button key={child.id} type="button" onClick={() => setFilter(child.id)} className={pill(filter === child.id)}>
+                    {child.label}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <p className="mt-3 text-[10px] uppercase tracking-[0.18em] text-muted-foreground sm:mt-4 sm:text-[11px]">
             {visibleRows.length} de {rows.length} produtos
           </p>
 
-          <div className="mt-3 grid gap-3">
+          <div className="mt-2.5 grid gap-2.5 sm:mt-3 sm:gap-3 lg:grid-cols-2">
+
             {visibleRows.map((row) => (
               <article key={row.id} className="rounded-2xl border border-border bg-card p-3 sm:p-4">
                 <div className="flex gap-3">
