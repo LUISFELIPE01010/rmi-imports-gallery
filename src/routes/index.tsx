@@ -92,11 +92,24 @@ const feedbacks = [
   },
 ];
 
+type SortId = "alpha" | "alpha-desc" | "price-asc" | "price-desc" | "brand";
+
+const sortOptions: { id: SortId; label: string }[] = [
+  { id: "alpha", label: "Ordem alfabética (A-Z)" },
+  { id: "alpha-desc", label: "Ordem alfabética (Z-A)" },
+  { id: "price-asc", label: "Menor preço" },
+  { id: "price-desc", label: "Maior preço" },
+  { id: "brand", label: "Marca (A-Z)" },
+];
+
+const collator = new Intl.Collator("pt-BR", { sensitivity: "base" });
+
 function Index() {
   const [active, setActive] = useState<FilterId>("all");
   const [remote, setRemote] = useState<Product[] | null>(null);
   const [loading, setLoading] = useState(true);
   const [query, setQuery] = useState("");
+  const [sort, setSort] = useState<SortId>("alpha");
 
   useEffect(() => {
     let alive = true;
@@ -130,12 +143,27 @@ function Index() {
 
   const visible = useMemo(() => {
     const term = query.trim().toLowerCase();
-    return catalog.filter((p) => {
+    const list = catalog.filter((p) => {
       if (!matchesFilter(p, active)) return false;
       if (!term) return true;
       return `${p.brand} ${p.name} ${p.description}`.toLowerCase().includes(term);
     });
-  }, [catalog, active, query]);
+    const byName = (a: Product, b: Product) => collator.compare(a.name, b.name);
+    return [...list].sort((a, b) => {
+      switch (sort) {
+        case "alpha-desc":
+          return -byName(a, b);
+        case "price-asc":
+          return (a.price ?? 0) - (b.price ?? 0) || byName(a, b);
+        case "price-desc":
+          return (b.price ?? 0) - (a.price ?? 0) || byName(a, b);
+        case "brand":
+          return collator.compare(a.brand, b.brand) || byName(a, b);
+        default:
+          return byName(a, b);
+      }
+    });
+  }, [catalog, active, query, sort]);
 
   return (
     <div className="min-h-screen bg-background">
@@ -179,6 +207,20 @@ function Index() {
                   <X className="h-4 w-4" strokeWidth={1.8} />
                 </button>
               )}
+            </label>
+            <label className="relative shrink-0">
+              <span className="sr-only">Ordenar produtos</span>
+              <select
+                value={sort}
+                onChange={(e) => setSort(e.target.value as SortId)}
+                className="h-10 max-w-[46vw] rounded-full border border-border bg-card px-4 text-[16px] text-foreground outline-none transition-colors focus:border-gold sm:max-w-none sm:text-[13px]"
+              >
+                {sortOptions.map((o) => (
+                  <option key={o.id} value={o.id}>
+                    {o.label}
+                  </option>
+                ))}
+              </select>
             </label>
           </div>
           <div className="mx-auto max-w-7xl overflow-x-auto px-5 py-3.5 sm:px-8 lg:overflow-visible [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
