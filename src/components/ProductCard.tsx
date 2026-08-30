@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown, Snowflake, Sun, SunSnow } from "lucide-react";
-import { categoryLabel, climateLabel, formatPrice, type Climate, type Product, whatsappLink } from "@/data/products";
+import { categoryLabel, climateLabel, formatPrice, productCategories, type Climate, type Product, whatsappLink } from "@/data/products";
 
 const climateIcon: Record<Climate, typeof Sun> = {
   calor: Sun,
@@ -119,11 +119,17 @@ export function ProductCard({ product, index }: { product: Product; index: numbe
         <span className="absolute left-3 top-3 z-10 rounded-full bg-ink/85 px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.14em] text-gold sm:left-4 sm:top-4 sm:px-3 sm:py-1 sm:text-[10px] sm:tracking-[0.16em]">
           {categoryLabel[product.category]}
         </span>
+        {productCategories(product).includes("promocoes") && product.category !== "promocoes" && (
+          <span className="absolute left-3 top-10 z-10 rounded-full bg-gold px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.14em] text-ink sm:left-4 sm:top-12 sm:px-3 sm:text-[10px]">
+            Promoção
+          </span>
+        )}
         {product.soldOut && (
           <span className="absolute right-3 top-3 z-10 rounded-full bg-background/95 px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.14em] text-foreground shadow-soft sm:right-4 sm:top-4 sm:px-3 sm:py-1 sm:text-[10px]">
             Esgotado
           </span>
         )}
+
         {product.image ? (
           <img
             src={product.image}
@@ -149,9 +155,18 @@ export function ProductCard({ product, index }: { product: Product; index: numbe
           {product.name}
         </h3>
         {typeof product.price === "number" && (
-          <p className="font-display text-lg font-bold tracking-tight text-foreground sm:text-xl">
-            {formatPrice(product.price)}
-          </p>
+          <div className="flex flex-wrap items-baseline gap-2">
+            {typeof product.compareAtPrice === "number" && product.compareAtPrice > product.price && (
+              <span className="text-[12px] font-medium text-muted-foreground line-through">
+                De {formatPrice(product.compareAtPrice)}
+              </span>
+            )}
+            <p className="font-display text-lg font-bold tracking-tight text-foreground sm:text-xl">
+              {typeof product.compareAtPrice === "number" && product.compareAtPrice > product.price
+                ? `por ${formatPrice(product.price)}`
+                : formatPrice(product.price)}
+            </p>
+          </div>
         )}
 
         {product.climate && (

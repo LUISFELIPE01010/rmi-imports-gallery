@@ -1,4 +1,5 @@
 export type Category =
+  | "promocoes"
   | "perfumes"
   | "bodysplash"
   | "desodorantes"
@@ -25,6 +26,7 @@ export const climateLabel: Record<Climate, string> = {
 
 export type FilterId =
   | "all"
+  | "promocoes"
   | "perfumes"
   | "perfumes-masculino"
   | "perfumes-feminino"
@@ -66,11 +68,13 @@ export interface Product {
   description: string;
   image: string;
   category: Category;
+  categories?: Category[];
   gender?: Gender;
   notes?: FragranceNotes;
   climate?: Climate;
   soldOut?: boolean;
   price?: number;
+  compareAtPrice?: number;
 }
 
 export const formatPrice = (value: number) =>
@@ -83,6 +87,7 @@ export interface FilterGroup {
 }
 
 export const filterGroups: FilterGroup[] = [
+  { id: "promocoes", label: "Promoções" },
   { id: "all", label: "Todos" },
   {
     id: "perfumes",
@@ -142,15 +147,19 @@ export const filterGroups: FilterGroup[] = [
   { id: "diversos", label: "Itens diversos" },
 ];
 
+export const productCategories = (product: Product): Category[] =>
+  Array.from(new Set([product.category, ...(product.categories ?? [])]));
+
 export const matchesFilter = (product: Product, filter: FilterId) => {
   if (filter === "all") return true;
   const [category, gender] = filter.split("-") as [Category, Gender | undefined];
-  if (product.category !== category) return false;
+  if (!productCategories(product).includes(category)) return false;
   if (gender) return product.gender === gender || product.gender === "unissex";
   return true;
 };
 
 export const categoryLabel: Record<Category, string> = {
+  promocoes: "Promoção",
   perfumes: "Perfume",
   bodysplash: "Body Splash",
   desodorantes: "Desodorante",
