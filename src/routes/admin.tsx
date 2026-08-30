@@ -110,7 +110,7 @@ const emptyDraft: Draft = {
 };
 
 const field =
-  "w-full rounded-xl border border-border bg-background px-4 py-3 text-base text-foreground outline-none focus:border-gold sm:py-2.5 sm:text-sm";
+  "w-full min-w-0 rounded-xl border border-border bg-background px-3 py-2.5 text-[16px] text-foreground outline-none focus:border-gold sm:px-4 sm:py-2.5 sm:text-sm";
 
 const rowMatchesFilter = (row: ProductRow, filter: FilterId) => {
   if (filter === "all") return true;
@@ -306,14 +306,14 @@ function AdminPage() {
   }
 
   const pill = (active: boolean) =>
-    `shrink-0 rounded-full border px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors ${
+    `shrink-0 rounded-full border px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.1em] transition-colors sm:px-4 sm:py-2 sm:text-[11px] ${
       active ? "border-ink bg-ink text-background" : "border-border bg-card text-muted-foreground"
     }`;
 
   return (
-    <div className="min-h-screen bg-background pb-24 sm:pb-12">
+    <div className="min-h-screen bg-background pb-28 sm:pb-12">
       <header className="sticky top-0 z-30 border-b border-border bg-background/95 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-8 sm:py-4">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-3 py-2.5 sm:px-8 sm:py-4">
           <div className="min-w-0">
             <p className="eyebrow text-gold">Painel</p>
             <h1 className="truncate text-lg font-bold tracking-tight text-foreground sm:text-2xl">RMI Imports</h1>
@@ -339,8 +339,8 @@ function AdminPage() {
         </div>
       </header>
 
-      <div className="mx-auto max-w-6xl px-4 sm:px-8">
-        <div className="mt-5 flex items-center justify-between gap-3">
+      <div className="mx-auto max-w-6xl px-3 sm:px-8">
+        <div className="mt-4 flex items-center justify-between gap-3 sm:mt-5">
           <h2 className="text-sm font-semibold text-foreground">
             {draft.id ? "Editando produto" : "Novo produto"}
           </h2>
@@ -360,8 +360,8 @@ function AdminPage() {
         </div>
 
         {formOpen && (
-          <form onSubmit={save} className="mt-3 rounded-3xl border border-border bg-card p-4 shadow-soft sm:p-6">
-            <div className="grid gap-3 sm:grid-cols-2">
+          <form onSubmit={save} className="mt-3 rounded-2xl border border-border bg-card p-3 shadow-soft sm:rounded-3xl sm:p-6">
+            <div className="grid gap-2.5 sm:grid-cols-2 sm:gap-3">
               <input className={field} placeholder="Marca" value={draft.brand} onChange={(e) => setDraft({ ...draft, brand: e.target.value })} />
               <input className={field} required placeholder="Nome do produto" value={draft.name} onChange={(e) => setDraft({ ...draft, name: e.target.value })} />
               <select className={field} value={draft.category} onChange={(e) => setDraft({ ...draft, category: e.target.value as Category })}>
@@ -443,40 +443,42 @@ function AdminPage() {
           </form>
         )}
 
-        <section className="mt-8">
-          <input
-            className={field}
-            placeholder="Buscar por nome ou marca"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-          />
+        <section className="mt-6 sm:mt-8">
+          <div className="sticky top-[52px] z-20 -mx-3 bg-background/95 px-3 pb-2 pt-2 backdrop-blur sm:static sm:mx-0 sm:bg-transparent sm:px-0 sm:pt-0 sm:backdrop-blur-none">
+            <input
+              className={field}
+              placeholder="Buscar por nome ou marca"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+            />
 
-          <div className="-mx-4 mt-3 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:px-0">
-            {filterGroups.map((group) => (
-              <button key={group.id} type="button" onClick={() => setFilter(group.id)} className={pill(filter === group.id)}>
-                {group.label}
-              </button>
-            ))}
-          </div>
-
-          {activeGroup?.children && (
-            <div className="-mx-4 mt-2 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:px-0">
-              {activeGroup.children.map((child) => (
-                <button key={child.id} type="button" onClick={() => setFilter(child.id)} className={pill(filter === child.id)}>
-                  {child.label}
+            <div className="-mx-3 mt-2 flex gap-1.5 overflow-x-auto px-3 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:gap-2 sm:overflow-visible sm:px-0">
+              {filterGroups.map((group) => (
+                <button key={group.id} type="button" onClick={() => setFilter(group.id)} className={pill(filter === group.id)}>
+                  {group.label}
                 </button>
               ))}
             </div>
-          )}
 
-          <p className="mt-4 text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
+            {activeGroup?.children && (
+              <div className="-mx-3 mt-1.5 flex gap-1.5 overflow-x-auto px-3 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:gap-2 sm:overflow-visible sm:px-0">
+                {activeGroup.children.map((child) => (
+                  <button key={child.id} type="button" onClick={() => setFilter(child.id)} className={pill(filter === child.id)}>
+                    {child.label}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <p className="mt-3 text-[10px] uppercase tracking-[0.18em] text-muted-foreground sm:mt-4 sm:text-[11px]">
             {visibleRows.length} de {rows.length} produtos
           </p>
 
-          <div className="mt-3 grid gap-3">
+          <div className="mt-2.5 grid gap-2.5 sm:mt-3 sm:gap-3 lg:grid-cols-2">
             {visibleRows.map((row) => (
-              <article key={row.id} className="rounded-2xl border border-border bg-card p-3 sm:p-4">
-                <div className="flex gap-3">
+              <article key={row.id} className="rounded-2xl border border-border bg-card p-2.5 sm:p-4">
+                <div className="flex gap-2.5 sm:gap-3">
                   <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-sand sm:h-20 sm:w-20">
                     {row.image_path && urls[row.image_path] ? (
                       <img
@@ -532,17 +534,17 @@ function AdminPage() {
                   </div>
                 </div>
 
-                <div className="mt-3 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
-                  <button type="button" onClick={() => edit(row)} className="rounded-full border border-border px-3 py-2.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-foreground">
+                <div className="mt-2.5 grid grid-cols-2 gap-1.5 sm:mt-3 sm:flex sm:flex-wrap sm:gap-2">
+                  <button type="button" onClick={() => edit(row)} className="rounded-full border border-border px-2 py-2 text-[10px] font-semibold uppercase tracking-[0.1em] text-foreground sm:px-3 sm:py-2.5 sm:tracking-[0.12em]">
                     Editar
                   </button>
-                  <button type="button" onClick={() => toggleSoldOut(row)} className={`rounded-full border px-3 py-2.5 text-[10px] font-semibold uppercase tracking-[0.12em] ${row.sold_out ? "border-ink bg-ink text-background" : "border-border text-foreground"}`}>
-                    {row.sold_out ? "Repor estoque" : "Esgotado"}
+                  <button type="button" onClick={() => toggleSoldOut(row)} className={`rounded-full border px-2 py-2 text-[10px] font-semibold uppercase tracking-[0.1em] sm:px-3 sm:py-2.5 sm:tracking-[0.12em] ${row.sold_out ? "border-ink bg-ink text-background" : "border-border text-foreground"}`}>
+                    {row.sold_out ? "Repor" : "Esgotado"}
                   </button>
-                  <button type="button" onClick={() => togglePublished(row)} className={`rounded-full border px-3 py-2.5 text-[10px] font-semibold uppercase tracking-[0.12em] ${row.published ? "border-gold text-foreground" : "border-border text-muted-foreground"}`}>
+                  <button type="button" onClick={() => togglePublished(row)} className={`rounded-full border px-2 py-2 text-[10px] font-semibold uppercase tracking-[0.1em] sm:px-3 sm:py-2.5 sm:tracking-[0.12em] ${row.published ? "border-gold text-foreground" : "border-border text-muted-foreground"}`}>
                     {row.published ? "Arquivar" : "Publicar"}
                   </button>
-                  <button type="button" onClick={() => remove(row)} className="rounded-full border border-border px-3 py-2.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+                  <button type="button" onClick={() => remove(row)} className="rounded-full border border-border px-2 py-2 text-[10px] font-semibold uppercase tracking-[0.1em] text-muted-foreground sm:px-3 sm:py-2.5 sm:tracking-[0.12em]">
                     Excluir
                   </button>
                 </div>
