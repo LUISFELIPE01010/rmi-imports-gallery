@@ -211,20 +211,6 @@ function Index() {
                 </button>
               )}
             </label>
-            <label className="relative shrink-0">
-              <span className="sr-only">Ordenar produtos</span>
-              <select
-                value={sort}
-                onChange={(e) => setSort(e.target.value as SortId)}
-                className="h-10 max-w-[46vw] rounded-full border border-border bg-card px-4 text-[16px] text-foreground outline-none transition-colors focus:border-gold sm:max-w-none sm:text-[13px]"
-              >
-                {sortOptions.map((o) => (
-                  <option key={o.id} value={o.id}>
-                    {o.label}
-                  </option>
-                ))}
-              </select>
-            </label>
           </div>
           <div className="mx-auto max-w-7xl overflow-x-auto px-5 py-3.5 sm:px-8 lg:overflow-visible [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
 
@@ -291,9 +277,25 @@ function Index() {
                 Todos os produtos
               </h2>
             </div>
-            <p className="text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
-              {visible.length} itens
-            </p>
+            <div className="flex items-center gap-3">
+              <p className="text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
+                {visible.length} itens
+              </p>
+              <label className="relative shrink-0">
+                <span className="sr-only">Ordenar produtos</span>
+                <select
+                  value={sort}
+                  onChange={(e) => setSort(e.target.value as SortId)}
+                  className="h-10 max-w-[46vw] rounded-full border border-border bg-card px-4 text-[16px] text-foreground outline-none transition-colors focus:border-gold sm:max-w-none sm:text-[13px]"
+                >
+                  {sortOptions.map((o) => (
+                    <option key={o.id} value={o.id}>
+                      {o.label}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </div>
           </div>
           {loading ? (
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 lg:gap-5">

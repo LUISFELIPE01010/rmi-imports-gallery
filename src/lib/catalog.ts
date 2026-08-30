@@ -25,6 +25,13 @@ export interface ProductRow {
 
 const SIGNED_TTL = 60 * 60 * 24 * 7; // 7 dias
 
+// Ordenação alfabética consistente com pt-BR (ignora maiúsculas/acentos),
+// independente da collation do banco.
+const nameCollator = new Intl.Collator("pt-BR", { sensitivity: "base" });
+export function sortRowsByName<T extends { name: string }>(rows: T[]): T[] {
+  return [...rows].sort((a, b) => nameCollator.compare(a.name, b.name));
+}
+
 export async function signImages(paths: string[]): Promise<Record<string, string>> {
   const unique = Array.from(new Set(paths.filter(Boolean)));
   if (unique.length === 0) return {};
@@ -73,7 +80,7 @@ export async function fetchPublishedProducts(): Promise<Product[]> {
     .order("name", { ascending: true });
 
   if (error || !data) return [];
-  const rows = data as unknown as ProductRow[];
+  const rows = sortRowsByName(data as unknown as ProductRow[]);
   const urls = await signImages(rows.map((r) => r.image_path ?? ""));
   return rows.map((r) => rowToProduct(r, r.image_path ? (urls[r.image_path] ?? "") : ""));
 }
@@ -85,7 +92,7 @@ export async function fetchAllProducts(): Promise<{ rows: ProductRow[]; urls: Re
     .order("name", { ascending: true });
 
   if (error) throw error;
-  const rows = (data ?? []) as unknown as ProductRow[];
+  const rows = sortRowsByName((data ?? []) as unknown as ProductRow[]);
   const urls = await signImages(rows.map((r) => r.image_path ?? ""));
   return { rows, urls };
 }
