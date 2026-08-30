@@ -19,6 +19,8 @@ export interface ProductRow {
   published: boolean;
   sold_out: boolean;
   price: number | string | null;
+  extra_categories: string[] | null;
+  compare_at_price: number | string | null;
 }
 
 const SIGNED_TTL = 60 * 60 * 24 * 7; // 7 dias
@@ -45,7 +47,11 @@ export function rowToProduct(row: ProductRow, imageUrl: string): Product {
     image: imageUrl,
     category: row.category as Category,
     price: Number(row.price ?? 0),
+    categories: (row.extra_categories ?? []) as Category[],
   };
+  if (row.compare_at_price != null && Number(row.compare_at_price) > 0) {
+    product.compareAtPrice = Number(row.compare_at_price);
+  }
   if (row.gender) product.gender = row.gender as Gender;
   if (row.climate) product.climate = row.climate as Climate;
   if (row.sold_out) product.soldOut = true;
@@ -64,8 +70,7 @@ export async function fetchPublishedProducts(): Promise<Product[]> {
     .from("products")
     .select("*")
     .eq("published", true)
-    .order("sort_order", { ascending: true })
-    .order("created_at", { ascending: false });
+    .order("name", { ascending: true });
 
   if (error || !data) return [];
   const rows = data as unknown as ProductRow[];
@@ -77,8 +82,7 @@ export async function fetchAllProducts(): Promise<{ rows: ProductRow[]; urls: Re
   const { data, error } = await supabase
     .from("products")
     .select("*")
-    .order("sort_order", { ascending: true })
-    .order("created_at", { ascending: false });
+    .order("name", { ascending: true });
 
   if (error) throw error;
   const rows = (data ?? []) as unknown as ProductRow[];
