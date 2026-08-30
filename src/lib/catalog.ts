@@ -70,7 +70,6 @@ export async function fetchPublishedProducts(): Promise<Product[]> {
     .from("products")
     .select("*")
     .eq("published", true)
-    .order("brand", { ascending: true })
     .order("name", { ascending: true });
 
   if (error || !data) return [];
@@ -83,7 +82,6 @@ export async function fetchAllProducts(): Promise<{ rows: ProductRow[]; urls: Re
   const { data, error } = await supabase
     .from("products")
     .select("*")
-    .order("brand", { ascending: true })
     .order("name", { ascending: true });
 
   if (error) throw error;

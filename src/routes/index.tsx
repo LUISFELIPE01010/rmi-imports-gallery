@@ -151,8 +151,7 @@ function Index() {
       if (!term) return true;
       return `${p.brand} ${p.name} ${p.description}`.toLowerCase().includes(term);
     });
-    const byName = (a: Product, b: Product) =>
-      collator.compare(`${a.brand} ${a.name}`, `${b.brand} ${b.name}`);
+    const byName = (a: Product, b: Product) => collator.compare(a.name, b.name);
     return [...list].sort((a, b) => {
       switch (sort) {
         case "alpha-desc":
