@@ -18,11 +18,11 @@ import {
 import { compareProductNames, fetchPublishedProducts } from "@/lib/catalog";
 
 const OG_IMAGE =
-  "https://rmi-imports-gallery.lovable.app/__l5e/assets-v1/c5aa3858-c2d6-4293-930b-5c6d0177ec04/rmi-og-image.png";
+  "https://www.rmiimports.com.br/og-image.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
-    links: [{ rel: "canonical", href: "https://rmi-imports-gallery.lovable.app/" }],
+    links: [{ rel: "canonical", href: "https://www.rmiimports.com.br/" }],
     meta: [
       { title: "RMI Imports · Loja de Importados" },
       {
@@ -36,7 +36,7 @@ export const Route = createFileRoute("/")({
         content: "Perfumes, bodysplash, cremes e eletrônicos importados com exclusividade.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://rmi-imports-gallery.lovable.app/" },
+      { property: "og:url", content: "https://www.rmiimports.com.br/" },
       { property: "og:image", content: OG_IMAGE },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
