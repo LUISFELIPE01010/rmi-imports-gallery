@@ -36,12 +36,22 @@ export const Route = createFileRoute("/")({
         content: "Perfumes, bodysplash, cremes e eletrônicos importados com exclusividade.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:locale", content: "pt_BR" },
       { property: "og:url", content: "https://www.rmiimports.com.br/" },
       { property: "og:image", content: OG_IMAGE },
+      { property: "og:image:secure_url", content: OG_IMAGE },
+      { property: "og:image:type", content: "image/jpeg" },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: "RMI Imports · Loja de Importados" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "RMI Imports · Loja de Importados" },
+      {
+        name: "twitter:description",
+        content: "Perfumes, bodysplash, cremes e eletrônicos importados com exclusividade.",
+      },
       { name: "twitter:image", content: OG_IMAGE },
+      { name: "twitter:image:alt", content: "RMI Imports · Loja de Importados" },
     ],
     scripts: [
       {
