@@ -8,6 +8,13 @@
       "when": 1788111706836,
       "tag": "0000_add_promocoes_multi_category_and_compare_price",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797261528752,
+      "tag": "0001_restrict_public_product_image_reads",
+      "breakpoints": true
     }
   ]
 }
